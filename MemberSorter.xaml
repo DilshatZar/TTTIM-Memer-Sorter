@@ -1,0 +1,22 @@
+<DrawingGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <GeometryDrawing Brush="#9295FF">
+    <GeometryDrawing.Geometry>
+      <RectangleGeometry Rect="0,0,32,32" RadiusX="7" RadiusY="7"/>
+    </GeometryDrawing.Geometry>
+  </GeometryDrawing>
+  <GeometryDrawing>
+    <GeometryDrawing.Geometry>
+      <RectangleGeometry Rect="1,1,30,30" RadiusX="6" RadiusY="6"/>
+    </GeometryDrawing.Geometry>
+    <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0.8,1">
+        <GradientStop Color="#5242C8" Offset="0"/>
+        <GradientStop Color="#29236F" Offset="1"/>
+      </LinearGradientBrush>
+    </GeometryDrawing.Brush>
+  </GeometryDrawing>
+  <!-- Opening brace, three descending member rows, and sort direction. -->
+  <GeometryDrawing Brush="White" Geometry="M 11,5 L 11,8 C 8.5,8 8.5,9 8.5,11 L 8.5,12 C 8.5,14 8,15.2 6.5,16 C 8,16.8 8.5,18 8.5,20 L 8.5,21 C 8.5,23 8.5,24 11,24 L 11,27 C 6,27 5.5,24.5 5.5,21 L 5.5,20 C 5.5,18.3 5,17.5 3,17.5 L 3,14.5 C 5,14.5 5.5,13.7 5.5,12 L 5.5,11 C 5.5,7.5 6,5 11,5 Z"/>
+  <GeometryDrawing Brush="White" Geometry="M 12,8 H 21 V 11 H 12 Z M 12,14 H 19 V 17 H 12 Z M 12,20 H 17 V 23 H 12 Z"/>
+  <GeometryDrawing Brush="#61FFDC" Geometry="M 23,8 H 26 V 20 L 27.5,18.5 L 29.5,20.5 L 24.5,25.5 L 19.5,20.5 L 21.5,18.5 L 23,20 Z"/>
+</DrawingGroup>

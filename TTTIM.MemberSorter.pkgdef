@@ -1,0 +1,18 @@
+[$RootKey$\Packages\{FA92FFB8-8755-4591-8324-7525C595EA41}]
+@="TTTIM Member Sorter"
+"Class"="TTTIM.MemberSorter.SorterPackage"
+"CodeBase"="$PackageFolder$\TTTIM.MemberSorter.dll"
+"InprocServer32"="$System$\mscoree.dll"
+"AllowsBackgroundLoad"=dword:00000001
+
+[$RootKey$\Menus]
+"{FA92FFB8-8755-4591-8324-7525C595EA41}"=", Menus.ctmenu, 1"
+
+[$RootKey$\ToolsOptionsPages\TTTIM Member Sorter]
+@="TTTIM Member Sorter"
+"Package"="{FA92FFB8-8755-4591-8324-7525C595EA41}"
+
+[$RootKey$\ToolsOptionsPages\TTTIM Member Sorter\Sorting]
+@="Sorting"
+"Package"="{FA92FFB8-8755-4591-8324-7525C595EA41}"
+"Page"="{B327713A-FDFB-4E85-A804-655E47B258E8}"

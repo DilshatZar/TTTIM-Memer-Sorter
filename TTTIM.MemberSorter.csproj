@@ -1,0 +1,70 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+    <ProjectGuid>{64DC8543-B478-4EFB-950C-B9C3AA67DC67}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AssemblyName>TTTIM.MemberSorter</AssemblyName>
+    <RootNamespace>TTTIM.MemberSorter</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>bin\</OutputPath>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <RoslynDir>$(MSBuildToolsPath)\Roslyn</RoslynDir>
+    <PublicDir>$(VSInstallDir)Common7\IDE\PublicAssemblies</PublicDir>
+    <EditorDir>$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\Editor</EditorDir>
+    <LanguageDir>$(VSInstallDir)Common7\IDE\CommonExtensions\Microsoft\VBCSharp\LanguageServices</LanguageDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.VisualStudio.ComponentModelHost"><HintPath>$(VSInstallDir)Common7\IDE\CommonExtensions\Platform\MefHosting\Microsoft.VisualStudio.ComponentModelHost.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.LanguageServices"><HintPath>$(LanguageDir)\Microsoft.VisualStudio.LanguageServices.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.CodeAnalysis.Workspaces"><HintPath>$(LanguageDir)\Microsoft.CodeAnalysis.Workspaces.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="envdte"><HintPath>$(PublicDir)\envdte.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Threading"><HintPath>$(PublicDir)\Microsoft.VisualStudio.Threading.17.x\Microsoft.VisualStudio.Threading.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(PublicDir)\System.Text.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="netstandard" />
+    <Reference Include="Microsoft.CodeAnalysis"><HintPath>$(RoslynDir)\Microsoft.CodeAnalysis.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp"><HintPath>$(RoslynDir)\Microsoft.CodeAnalysis.CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Collections.Immutable"><HintPath>$(RoslynDir)\System.Collections.Immutable.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Memory"><HintPath>$(RoslynDir)\System.Memory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Interop"><HintPath>$(PublicDir)\Microsoft.VisualStudio.Interop.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Shell.Framework"><HintPath>$(PublicDir)\Microsoft.VisualStudio.Shell.Framework.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Shell.15.0"><HintPath>$(PublicDir)\Microsoft.VisualStudio.Shell.15.0.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.CoreUtility"><HintPath>$(EditorDir)\Microsoft.VisualStudio.CoreUtility.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Editor"><HintPath>$(EditorDir)\Microsoft.VisualStudio.Editor.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.Data"><HintPath>$(EditorDir)\Microsoft.VisualStudio.Text.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.Logic"><HintPath>$(EditorDir)\Microsoft.VisualStudio.Text.Logic.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI"><HintPath>$(EditorDir)\Microsoft.VisualStudio.Text.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI.Wpf"><HintPath>$(EditorDir)\Microsoft.VisualStudio.Text.UI.Wpf.dll</HintPath><Private>false</Private></Reference>
+    <Compile Include="MemberSorter.cs" />
+    <Compile Include="SaveListener.cs" />
+    <Compile Include="Scope.cs" />
+    <Compile Include="BatchCommand.cs" />
+    <Compile Include="BatchDialog.cs" />
+    <Compile Include="BatchFile.cs" />
+    <None Include="Commands.vsct" />
+    <EmbeddedResource Include="Menus.ctmenu"><LogicalName>Menus.ctmenu</LogicalName></EmbeddedResource>
+    <Compile Include="SettingsPage.cs" />
+    <Compile Include="SettingsControl.cs" />
+    <Compile Include="SettingsDraft.cs" />
+    <None Include="TTTIM.MemberSorter.pkgdef" />
+    <None Include="extension.vsixmanifest" />
+    <None Include="MemberSorter.png" />
+    <None Include="MemberSorter.xaml" />
+    <None Include="render-icon.ps1" />
+    <None Include="Tests.cs" />
+    <None Include="fixtures\Example.cs" />
+    <None Include="build.ps1" />
+    <None Include="README.md" />
+    <None Include="ROADMAP.md" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="TestAndPackage" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\build.ps1&quot; -PackageOnly" />
+  </Target>
+</Project>

@@ -1,0 +1,17 @@
+namespace Basic;
+
+public class Access
+{
+    public const int Max = 100;
+    public static readonly int SharedFixed;
+    public static int Global;
+    public readonly int Fixed;
+    public int Mutable;
+    public void Zebra() { }
+    public void Apple() { }
+    internal void Local() { }
+    protected internal void Shared() { }
+    protected void Family() { }
+    private protected void FamilyLocal() { }
+    private void Hidden() { }
+}

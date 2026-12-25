@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/SharedCounter.cs" Link="Shared/SharedCounter.cs" />
+  </ItemGroup>
+</Project>

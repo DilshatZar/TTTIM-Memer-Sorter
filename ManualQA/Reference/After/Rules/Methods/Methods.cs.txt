@@ -1,0 +1,14 @@
+namespace Rules;
+
+public class Methods
+{
+    public int Count;
+    public int Limit;
+
+
+    public void Reset() => Count = 0;
+
+    /// <summary>Increment the count.</summary>
+    [System.Diagnostics.DebuggerStepThrough]
+    private void Add() => Count++;
+}

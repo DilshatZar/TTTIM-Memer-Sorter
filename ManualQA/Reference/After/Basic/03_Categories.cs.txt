@@ -1,0 +1,30 @@
+namespace Basic;
+
+public class Meter
+{
+    public int Value;
+    public Meter() { }
+    ~Meter() { }
+    public delegate void Notify();
+    public event System.Action Changed { add { } remove { } }
+    public enum State { Idle, Ready }
+    public interface IReader { }
+    public int Current => Value;
+    public int this[int index] => Value;
+    public static explicit operator int(Meter m) => m.Value;
+    public static Meter operator +(Meter a, Meter b) => new Meter();
+    public void Reset() => Value = 0;
+    public struct Point { }
+    public class Nested { }
+}
+
+public static class MeterExtensions
+{
+    public const int Zero = 0;
+    extension(Meter meter)
+    {
+        public int Twice => meter.Current * 2;
+    }
+    public static int Unit => 1;
+    public static void Ping() { }
+}

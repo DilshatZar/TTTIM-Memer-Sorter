@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Staging" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Folder Name="/Проверка/">
+    <File Path="README.md" />
+    <File Path="Compare.ps1" />
+    <File Path="ExtraCases.ps1" />
+  </Folder>
+  <Project Path="Basic/Basic.csproj" />
+  <Project Path="Rules/Rules.csproj" />
+</Solution>

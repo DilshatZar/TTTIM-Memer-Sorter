@@ -1,0 +1,39 @@
+{
+  "enabled": true,
+  "autoRegions": true,
+  "categoryOrder": [
+    "fields",
+    "constructors",
+    "finalizers",
+    "delegates",
+    "events",
+    "enums",
+    "interfaces",
+    "extensions",
+    "properties",
+    "indexers",
+    "conversions",
+    "operators",
+    "methods",
+    "structs",
+    "classes"
+  ],
+  "accessOrder": [
+    "public",
+    "internal",
+    "protected internal",
+    "protected",
+    "private protected",
+    "private"
+  ],
+  "propertyOrder": [
+    "getOnly",
+    "init",
+    "privateSet",
+    "protectedSet",
+    "internalSet",
+    "set",
+    "computed"
+  ],
+  "blankLinesBetweenGroups": 1
+}

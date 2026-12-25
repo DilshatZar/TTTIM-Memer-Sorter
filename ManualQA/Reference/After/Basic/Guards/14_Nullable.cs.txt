@@ -1,0 +1,15 @@
+#nullable enable
+namespace Basic;
+
+public class FileNullable
+{
+    public int X;
+    public void Clear() => X = 0;
+}
+
+public class LocalNullable
+{
+    public void Clear() => Y = 0;
+#nullable disable
+    public int Y;
+}

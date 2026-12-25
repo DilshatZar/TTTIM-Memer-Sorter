@@ -1,0 +1,12 @@
+namespace Basic;
+
+public class Properties
+{
+    public int Read { get; }
+    public int Initial { get; init; }
+    public int Private { get; private set; }
+    public int Family { get; protected set; }
+    public int Assembly { get; internal set; }
+    public int Mutable { get; set; }
+    public int Computed => 1;
+}

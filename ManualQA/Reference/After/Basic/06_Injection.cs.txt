@@ -1,0 +1,15 @@
+namespace Basic;
+
+public interface ILogger { }
+
+public class Worker
+{
+    private readonly ILogger _log;
+    private readonly System.Guid _id;
+    public Worker(ILogger log, System.Guid id)
+    {
+        _log = log ?? throw new System.ArgumentNullException(nameof(log));
+        _id = id;
+    }
+    public bool Ready => _log != null && _id != System.Guid.Empty;
+}

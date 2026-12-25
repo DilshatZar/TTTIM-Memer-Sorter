@@ -1,0 +1,16 @@
+{
+  "categoryOrder": [
+    "methods",
+    "properties"
+  ],
+  "accessOrder": [
+    "private",
+    "public"
+  ],
+  "propertyOrder": [
+    "computed",
+    "set"
+  ],
+  "blankLinesWithinGroup": 0,
+  "blankLinesBetweenGroups": 1
+}

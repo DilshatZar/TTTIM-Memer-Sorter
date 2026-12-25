@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  
+  <ItemGroup>
+    <Compile Include="../Shared/SharedCounter.cs" Link="Shared/SharedCounter.cs" />
+  </ItemGroup>
+</Project>

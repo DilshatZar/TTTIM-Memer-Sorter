@@ -1,0 +1,9 @@
+{
+  "autoRegions": true,
+  "categoryOrder": [
+    "methods",
+    "fields"
+  ],
+  "blankLinesWithinGroup": 0,
+  "blankLinesBetweenGroups": 1
+}

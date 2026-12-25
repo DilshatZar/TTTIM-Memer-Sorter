@@ -1,0 +1,7 @@
+namespace Basic;
+
+public partial class Parts
+{
+    public int Count;
+    private void Add() => Count++;
+}

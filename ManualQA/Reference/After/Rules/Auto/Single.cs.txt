@@ -1,0 +1,8 @@
+namespace Rules;
+
+public class Single
+{
+    #region Fields
+    public int Value;
+    #endregion
+}

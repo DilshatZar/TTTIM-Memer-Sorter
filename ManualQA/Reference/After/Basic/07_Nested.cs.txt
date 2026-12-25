@@ -1,0 +1,30 @@
+namespace Basic;
+
+public class Outer
+{
+    public int Count;
+    public void Reset() => Count = 0;
+    public class Inner
+    {
+        public int X;
+        public void Clear() => X = 0;
+    }
+}
+
+public struct FixedStruct
+{
+    public void Clear() => X = 0;
+    public int X;
+}
+
+public record FixedRecord
+{
+    public void Clear() => X = 0;
+    public int X;
+}
+
+public interface IFixed
+{
+    void Clear();
+    int X { get; }
+}

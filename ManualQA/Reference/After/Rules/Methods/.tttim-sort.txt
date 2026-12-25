@@ -1,0 +1,5 @@
+{
+  "blankLinesWithinGroup": 0,
+  "blankLinesBetweenGroups": 2,
+  "blankLinesBetweenMethods": 1
+}

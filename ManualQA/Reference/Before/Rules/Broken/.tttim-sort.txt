@@ -1,0 +1,6 @@
+{
+  "categoryOrder": [
+    "fields",
+    "fields"
+  ]
+}

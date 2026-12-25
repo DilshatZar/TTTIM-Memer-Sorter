@@ -1,0 +1,9 @@
+namespace Basic;
+
+public class Counter
+{
+    private int _value;
+    public int Value => _value;
+    public void Reset() => _value = 0;
+    private void Increment() => _value++;
+}

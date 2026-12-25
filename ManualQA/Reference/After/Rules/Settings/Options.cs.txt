@@ -1,0 +1,10 @@
+namespace Rules;
+
+public class Options
+{
+    public int Value;
+    public void Reset() => Value = 0;
+
+
+    private void Add() => Value++;
+}

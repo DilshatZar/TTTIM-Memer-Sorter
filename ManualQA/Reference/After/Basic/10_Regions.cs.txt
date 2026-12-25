@@ -1,0 +1,27 @@
+namespace Basic;
+
+public class Regions
+{
+    public int OutsideField;
+    public void Outside() { }
+
+    #region Public API
+    public int A;
+    public void Start() { }
+    #region Helpers
+    public int B;
+    private void Clear() => B = 0;
+    #endregion
+    public int C;
+    public void Stop() { }
+    #region Empty
+    #endregion
+    public int D;
+    #endregion Public API
+
+    // Keep this divider.
+    #region Other
+    public int E;
+    public void Read() { }
+    #endregion
+}

@@ -1,0 +1,14 @@
+namespace Basic;
+
+public class Comments
+{
+    public int Count; // storage
+
+    /// <summary>Visible count.</summary>
+    [System.Obsolete("Use Current instead")]
+    public int OldCount => Count;
+
+    // Reset both counters.
+    /* Called from the toolbar. */
+    public void Clear() => Count = 0; // clear
+}

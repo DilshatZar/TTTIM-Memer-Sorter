@@ -1,0 +1,7 @@
+namespace Basic;
+
+public partial class Parts
+{
+    public int Value => Count;
+    public void Clear() => Count = 0;
+}

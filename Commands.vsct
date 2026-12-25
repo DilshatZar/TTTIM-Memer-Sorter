@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Commands package="Package">
+    <Groups>
+      <Group guid="Commands" id="Group" priority="0x0800">
+        <Parent guid="Shell" id="Tools"/>
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="Commands" id="Sort" priority="0x0100" type="Button">
+        <Parent guid="Commands" id="Group"/>
+        <Strings>
+          <ButtonText>TTTIM — Сортировка проекта или решения…</ButtonText>
+          <CommandName>TTTIM.SortMembers</CommandName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <Symbols>
+    <GuidSymbol name="Shell" value="{D309F791-903F-11D0-9EFC-00A0C911004F}">
+      <IDSymbol name="Tools" value="0x0085"/>
+    </GuidSymbol>
+    <GuidSymbol name="Package" value="{FA92FFB8-8755-4591-8324-7525C595EA41}"/>
+    <GuidSymbol name="Commands" value="{4F93E396-740E-4035-959F-E943D790282D}">
+      <IDSymbol name="Group" value="0x1020"/>
+      <IDSymbol name="Sort" value="0x0100"/>
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

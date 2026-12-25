@@ -1,0 +1,15 @@
+namespace Rules;
+
+public class Custom
+{
+    private void Add() => Value++;
+    public void Reset() => Value = 0;
+
+    public int Twice => Value * 2;
+    public int Writable { get; set; }
+    public int Read { get; }
+
+    public int Value;
+
+    public Custom() { }
+}

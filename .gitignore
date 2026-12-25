@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+settings.VisualStudio.json
+/MemberSorter.QA-1.6.2.zip
+/MemberSorter.QA-1.7.0.zip
+

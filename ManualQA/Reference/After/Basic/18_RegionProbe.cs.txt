@@ -1,0 +1,18 @@
+namespace Basic;
+
+public class RegionProbe
+{
+    public int First;
+    public void Before() { }
+
+    #region Public API
+    public int Count;
+    public int Value => Count;
+    public void Zebra() { }
+    public void Apple() { }
+    private void Add() => Count++;
+    #endregion
+
+    public int Last;
+    public void After() { }
+}
