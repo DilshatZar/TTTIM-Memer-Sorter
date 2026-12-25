@@ -245,13 +245,6 @@ internal sealed class MemberSorter : CSharpSyntaxRewriter
         FinishRange(ordered.Length);
         if (free == null && gaps == null && ordered.SequenceEqual(original)) return visited;
 
-        // Field, event and auto-property initializers can have side effects.
-        if (!original.Where(Initialized).SequenceEqual(ordered.Where(Initialized)))
-        {
-            skipped.Add("Сохраняется порядок инициализаторов");
-            return visited;
-        }
-
         // Only the whitespace before the first comment or attribute is a member gap.
         for (int i = 0; i < original.Length; i++)
         {
@@ -360,7 +353,8 @@ internal sealed class MemberSorter : CSharpSyntaxRewriter
         HashSet<string> injected, int?[] gaps)
     {
         if (end - start < 2) return;
-        var sorted = new ArraySegment<MemberDeclarationSyntax>(members, start, end - start)
+        var range = new ArraySegment<MemberDeclarationSyntax>(members, start, end - start);
+        var sorted = range
             .OrderBy(m => options.CategoryRank(Kind(m)))
             .ThenBy(m => options.AccessRank(Access(m)))
             .ThenBy(m => Has(m, SyntaxKind.ConstKeyword) ? 0 : 1)
@@ -368,7 +362,29 @@ internal sealed class MemberSorter : CSharpSyntaxRewriter
             .ThenBy(m => Has(m, SyntaxKind.ReadOnlyKeyword) ? 0 : 1)
             .ThenBy(m => m is PropertyDeclarationSyntax
                 ? options.PropertyRank(Category(m, injected)) : Category(m, injected)).ToArray();
-        sorted.CopyTo(members, start);
+        // Initializers form a single dependency chain in source order. Defer
+        // higher-ranked initializers until their predecessors have been emitted.
+        var initializers = new Queue<MemberDeclarationSyntax>(range.Where(Initialized));
+        if (initializers.Count < 2)
+            sorted.CopyTo(members, start);
+        else
+        {
+            var pending = new HashSet<MemberDeclarationSyntax>();
+            int write = start;
+            foreach (var member in sorted)
+            {
+                if (!Initialized(member))
+                {
+                    members[write++] = member;
+                    continue;
+                }
+                if (member != initializers.Peek())
+                    skipped.Add("Сохраняется порядок инициализаторов");
+                pending.Add(member);
+                while (initializers.Count > 0 && pending.Remove(initializers.Peek()))
+                    members[write++] = initializers.Dequeue();
+            }
+        }
         if (gaps == null) return;
         // Never set a gap at the start of a class or across a region boundary.
         for (int i = start + 1; i < end; i++)

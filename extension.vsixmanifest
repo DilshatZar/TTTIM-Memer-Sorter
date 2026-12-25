@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
-    <Identity Id="TTTIM.MemberSorter.64dc8543-b478-4efb-950c-b9c3aa67dc67" Version="1.8.0" Language="en-US" Publisher="TTTIM" />
+    <Identity Id="TTTIM.MemberSorter.64dc8543-b478-4efb-950c-b9c3aa67dc67" Version="1.8.1" Language="en-US" Publisher="TTTIM" />
     <DisplayName>TTTIM Member Sorter</DisplayName>
     <Description xml:space="preserve">Sort C# class members on save in folders enabled by a .tttim-sort file.</Description>
     <Icon>MemberSorter.png</Icon>
